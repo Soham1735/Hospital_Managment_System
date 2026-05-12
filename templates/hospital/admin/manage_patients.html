@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Patients{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0">Manage Patients</h2>
+                        <a href="/admin/hospital/patient/add/" class="btn btn-success rounded-pill px-4">Add Patient</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Contact</th>
+                                    <th>DOB</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for patient in patients %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://ui-avatars.com/api/?name={{ patient.user.username }}&background=198754&color=fff" class="rounded-circle me-2" width="40">
+                                            <span>{{ patient.user.get_full_name|default:patient.user.username }}</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-danger rounded-pill">{{ patient.blood_group }}</span></td>
+                                    <td>{{ patient.user.phone_number|default:"N/A" }}</td>
+                                    <td>{{ patient.dob }}</td>
+                                    <td>
+                                        <a href="/admin/hospital/patient/{{ patient.id }}/change/" class="btn btn-outline-success btn-sm rounded-pill"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">No patients found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

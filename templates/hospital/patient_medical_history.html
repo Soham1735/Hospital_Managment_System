@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Medical History - {{ patient }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0">Medical History: {{ patient }}</h2>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill">Blood Group: {{ patient.blood_group }}</span>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Doctor</th>
+                                    <th>Diagnosis</th>
+                                    <th>Prescription</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in records %}
+                                <tr>
+                                    <td>{{ record.created_at|date:"M d, Y" }}</td>
+                                    <td>Dr. {{ record.doctor.user.get_full_name|default:record.doctor.user.username }}</td>
+                                    <td>{{ record.diagnosis|truncatechars:50 }}</td>
+                                    <td>
+                                        {% for pres in record.prescriptions.all %}
+                                            <div>{{ pres.medicine_name }} ({{ pres.dosage }})</div>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'hospital:medical_record_detail' record.id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3">View Details</a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">No medical records found for this patient.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

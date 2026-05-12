@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Bill - HMS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-4 text-center">Generate Patient Bill</h2>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Select Patient</label>
+                                {{ form.patient }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Related Appointment (Optional)</label>
+                                {{ form.appointment }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Total Amount</label>
+                                {{ form.total_amount }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Tax Amount</label>
+                                {{ form.tax_amount }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Discount</label>
+                                {{ form.discount_amount }}
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Due Date</label>
+                                {{ form.due_date }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Status</label>
+                                {{ form.status }}
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary py-3 rounded-pill fw-bold">Generate Bill</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

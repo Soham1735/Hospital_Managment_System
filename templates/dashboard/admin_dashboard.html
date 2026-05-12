@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <h2 class="fw-bold mb-4">Admin Overview</h2>
+            
+            <!-- Stats Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 bg-primary text-white">
+                        <div class="card-body p-3 text-center">
+                            <i class="fas fa-user-injured fa-lg mb-2"></i>
+                            <h4 class="fw-bold mb-0">1,250</h4>
+                            <p class="mb-0 small">Total Patients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 bg-success text-white">
+                        <div class="card-body p-3 text-center">
+                            <i class="fas fa-user-md fa-lg mb-2"></i>
+                            <h4 class="fw-bold mb-0">48</h4>
+                            <p class="mb-0 small">Total Doctors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 bg-info text-white">
+                        <div class="card-body p-3 text-center">
+                            <i class="fas fa-calendar-check fa-lg mb-2"></i>
+                            <h4 class="fw-bold mb-0">320</h4>
+                            <p class="mb-0 small">Appointments Today</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 bg-warning text-white">
+                        <div class="card-body p-3 text-center">
+                            <i class="fas fa-rupee-sign fa-lg mb-2"></i>
+                            <h4 class="fw-bold mb-0">₹1,12.5k</h4>
+                            <p class="mb-0 small">Monthly Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <h6 class="fw-bold mb-3">Patient Growth</h6>
+                        <div style="height: 180px;">
+                            <canvas id="patientChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <h6 class="fw-bold mb-3">Departments</h6>
+                        <div style="height: 180px;">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Management -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <a href="{% url 'hospital:admin_doctors' %}" class="btn btn-white w-100 shadow-sm rounded-pill p-2 fw-bold text-primary">
+                        <i class="fas fa-user-md me-2"></i>Manage Doctors
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'hospital:admin_patients' %}" class="btn btn-white w-100 shadow-sm rounded-pill p-2 fw-bold text-success">
+                        <i class="fas fa-user-injured me-2"></i>Manage Patients
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'hospital:admin_departments' %}" class="btn btn-white w-100 shadow-sm rounded-pill p-2 fw-bold text-info">
+                        <i class="fas fa-hospital me-2"></i>Departments
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'hospital:admin_announcements' %}" class="btn btn-white w-100 shadow-sm rounded-pill p-2 fw-bold text-warning">
+                        <i class="fas fa-bullhorn me-2"></i>Announcements
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Appointments Table -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Recent Appointments</h5>
+                        <a href="{% url 'appointments:doctor_appointments' %}" class="btn btn-primary btn-sm rounded-pill">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>Dr. Smith</td>
+                                    <td>Cardiology</td>
+                                    <td>May 12, 2026</td>
+                                    <td><span class="badge bg-success rounded-pill">Approved</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>Dr. Wilson</td>
+                                    <td>Neurology</td>
+                                    <td>May 12, 2026</td>
+                                    <td><span class="badge bg-warning text-dark rounded-pill">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Patient Growth Chart
+    const patientCtx = document.getElementById('patientChart').getContext('2d');
+    new Chart(patientCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'New Patients',
+                data: [400, 600, 550, 800, 750, 1000],
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, ticks: { font: { size: 10 } } },
+                x: { ticks: { font: { size: 10 } } }
+            }
+        }
+    });
+
+    // Department Distribution Chart
+    const deptCtx = document.getElementById('deptChart').getContext('2d');
+    new Chart(deptCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Cardiology', 'Neurology', 'Pediatrics', 'Radiology'],
+            datasets: [{
+                data: [35, 25, 20, 20],
+                backgroundColor: ['#0d6efd', '#198754', '#0dcaf0', '#ffc107']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10 } } }
+            }
+        }
+    });
+</script>
+{% endblock %}

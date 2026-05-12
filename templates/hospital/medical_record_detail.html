@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Record Detail - {{ record.patient }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0">Medical Record Details</h2>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill">{{ record.created_at|date:"F d, Y" }}</span>
+                    </div>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <h6 class="text-muted text-uppercase small fw-bold">Patient Information</h6>
+                            <p class="mb-0 fw-bold">{{ record.patient }}</p>
+                            <p class="mb-0 text-muted small">Blood Group: {{ record.patient.blood_group }}</p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h6 class="text-muted text-uppercase small fw-bold">Doctor</h6>
+                            <p class="mb-0 fw-bold">Dr. {{ record.doctor.user.get_full_name|default:record.doctor.user.username }}</p>
+                            <p class="mb-0 text-muted small">{{ record.doctor.department.name }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <h5 class="fw-bold text-primary mb-3">Diagnosis</h5>
+                        <div class="p-3 bg-light rounded-3">
+                            {{ record.diagnosis|linebreaks }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <h5 class="fw-bold text-primary mb-3">Treatment Plan</h5>
+                        <div class="p-3 bg-light rounded-3">
+                            {{ record.treatment_plan|linebreaks|default:"No specific treatment plan recorded." }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <h5 class="fw-bold text-success mb-3">Prescription</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Medicine</th>
+                                        <th>Dosage</th>
+                                        <th>Duration</th>
+                                        <th>Instructions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pres in record.prescriptions.all %}
+                                    <tr>
+                                        <td class="fw-bold">{{ pres.medicine_name }}</td>
+                                        <td>{{ pres.dosage }}</td>
+                                        <td>{{ pres.duration }}</td>
+                                        <td>{{ pres.instructions }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">No medicines prescribed.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    {% if record.test_reports %}
+                    <div class="mb-5">
+                        <h5 class="fw-bold text-info mb-3">Test Reports</h5>
+                        <a href="{{ record.test_reports.url }}" class="btn btn-outline-info rounded-pill px-4" target="_blank">
+                            <i class="fas fa-file-download me-2"></i>Download Report
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="text-center mt-5">
+                        <button onclick="window.print()" class="btn btn-primary rounded-pill px-5">
+                            <i class="fas fa-print me-2"></i>Print Record
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

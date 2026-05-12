@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Start Patient Visit{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0">Patient Visit: {{ appointment.patient }}</h2>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill">Appt Date: {{ appointment.date }}</span>
+                    </div>
+                    <hr class="mb-5">
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row g-4">
+                            <!-- Diagnosis Section -->
+                            <div class="col-md-12">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fas fa-diagnoses me-2"></i>Diagnosis & Treatment</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Final Diagnosis</label>
+                                        {{ record_form.diagnosis }}
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Treatment Plan</label>
+                                        {{ record_form.treatment_plan }}
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Upload Test Reports (Optional)</label>
+                                        {{ record_form.test_reports }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-5">
+                            
+                            <!-- Prescription Section -->
+                            <div class="col-md-12">
+                                <h5 class="fw-bold text-success mb-3"><i class="fas fa-pills me-2"></i>Prescription</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Medicine Name</label>
+                                        {{ prescription_form.medicine_name }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Dosage</label>
+                                        {{ prescription_form.dosage }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Duration</label>
+                                        {{ prescription_form.duration }}
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Special Instructions</label>
+                                        {{ prescription_form.instructions }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5 text-end">
+                            <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary rounded-pill px-4 me-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fw-bold">Finish Visit & Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

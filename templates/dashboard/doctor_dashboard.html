@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <h2 class="fw-bold mb-4">Doctor Dashboard</h2>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="fw-bold mb-0">12</h3>
+                                <p class="mb-0">Today's Appointments</p>
+                            </div>
+                            <i class="fas fa-calendar-alt fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-success text-white">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="fw-bold mb-0">85</h3>
+                                <p class="mb-0">Total Patients Treated</p>
+                            </div>
+                            <i class="fas fa-user-injured fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-info text-white">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h3 class="fw-bold mb-0">5</h3>
+                                <p class="mb-0">Pending Reports</p>
+                            </div>
+                            <i class="fas fa-file-medical fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Upcoming Appointments (Today)</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in appointments %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://ui-avatars.com/api/?name={{ appt.patient.user.username }}&background=0D6EFD&color=fff" class="rounded-circle me-2" width="40">
+                                            <span>{{ appt.patient }}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{ appt.time }}</td>
+                                    <td>{{ appt.reason|truncatechars:30 }}</td>
+                                    <td>
+                                        {% if appt.status == 'APPROVED' %}
+                                            <span class="badge bg-success rounded-pill">Approved</span>
+                                        {% elif appt.status == 'PENDING' %}
+                                            <span class="badge bg-warning text-dark rounded-pill">Pending</span>
+                                        {% elif appt.status == 'COMPLETED' %}
+                                            <span class="badge bg-info rounded-pill">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-danger rounded-pill">{{ appt.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if appt.status == 'PENDING' %}
+                                            <a href="{% url 'appointments:confirm_appointment' appt.id %}" class="btn btn-outline-success btn-sm rounded-pill px-3">Confirm</a>
+                                        {% elif appt.status == 'APPROVED' %}
+                                            <a href="{% url 'hospital:start_visit' appt.id %}" class="btn btn-primary btn-sm rounded-pill px-3">Start Visit</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">No appointments for today.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

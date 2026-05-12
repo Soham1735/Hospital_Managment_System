@@ -1,0 +1,43 @@
+<div class="d-flex flex-column flex-shrink-0 p-3 bg-white shadow-sm h-100 rounded-4" style="width: 280px; min-height: 80vh;">
+    <div class="user-info text-center mb-4">
+        <img src="{% if user.profile_picture %}{{ user.profile_picture.url }}{% else %}https://ui-avatars.com/api/?name={{ user.username }}&background=0D6EFD&color=fff{% endif %}" alt="Profile" class="rounded-circle shadow-sm mb-2" width="80" height="80">
+        <h6 class="fw-bold mb-0">{{ user.get_full_name|default:user.username }}</h6>
+        <small class="text-muted">{{ user.role|title }}</small>
+    </div>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a href="{% url 'dashboard:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% else %}text-dark{% endif %}">
+                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </a>
+        </li>
+        
+        {% if user.role == 'ADMIN' %}
+            <li><a href="{% url 'hospital:admin_doctors' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_doctors' %}active{% else %}text-dark{% endif %}"><i class="fas fa-user-md me-2"></i>Doctors</a></li>
+            <li><a href="{% url 'hospital:admin_patients' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_patients' %}active{% else %}text-dark{% endif %}"><i class="fas fa-users me-2"></i>Patients</a></li>
+            <li><a href="{% url 'hospital:admin_departments' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_departments' %}active{% else %}text-dark{% endif %}"><i class="fas fa-hospital me-2"></i>Departments</a></li>
+            <li><a href="{% url 'hospital:admin_announcements' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_announcements' %}active{% else %}text-dark{% endif %}"><i class="fas fa-bullhorn me-2"></i>Announcements</a></li>
+        {% elif user.role == 'DOCTOR' %}
+            <li><a href="{% url 'appointments:doctor_appointments' %}" class="nav-link {% if request.resolver_match.url_name == 'doctor_appointments' %}active{% else %}text-dark{% endif %}"><i class="fas fa-calendar-check me-2"></i>Appointments</a></li>
+            <li><a href="{% url 'hospital:doctor_prescriptions' %}" class="nav-link {% if request.resolver_match.url_name == 'doctor_prescriptions' %}active{% else %}text-dark{% endif %}"><i class="fas fa-file-medical me-2"></i>Prescriptions</a></li>
+            <li><a href="{% url 'hospital:doctor_patients' %}" class="nav-link {% if request.resolver_match.url_name == 'doctor_patients' %}active{% else %}text-dark{% endif %}"><i class="fas fa-user-injured me-2"></i>My Patients</a></li>
+        {% elif user.role == 'RECEPTIONIST' %}
+            <li><a href="#" class="nav-link text-dark"><i class="fas fa-user-plus me-2"></i>Register Patient</a></li>
+            <li><a href="#" class="nav-link text-dark"><i class="fas fa-calendar-plus me-2"></i>Book Appointment</a></li>
+            <li><a href="#" class="nav-link text-dark"><i class="fas fa-receipt me-2"></i>Billing</a></li>
+        {% elif user.role == 'PATIENT' %}
+            <li><a href="{% url 'appointments:book_appointment' %}" class="nav-link {% if request.resolver_match.url_name == 'book_appointment' %}active{% else %}text-dark{% endif %}"><i class="fas fa-calendar-plus me-2"></i>Book Appointment</a></li>
+            <li><a href="{% url 'appointments:patient_history' %}" class="nav-link {% if request.resolver_match.url_name == 'patient_history' %}active{% else %}text-dark{% endif %}"><i class="fas fa-history me-2"></i>Appt History</a></li>
+            <li><a href="{% url 'hospital:patient_medical_history' user.patient_profile.id %}" class="nav-link {% if request.resolver_match.url_name == 'patient_medical_history' %}active{% else %}text-dark{% endif %}"><i class="fas fa-file-medical me-2"></i>Medical Records</a></li>
+            <li><a href="{% url 'billing:patient_bills' %}" class="nav-link {% if request.resolver_match.url_name == 'patient_bills' %}active{% else %}text-dark{% endif %}"><i class="fas fa-file-invoice me-2"></i>My Bills</a></li>
+        {% endif %}
+        
+        <li><a href="{% url 'authentication:profile_update' %}" class="nav-link {% if request.resolver_match.url_name == 'profile_update' %}active{% else %}text-dark{% endif %}"><i class="fas fa-user-edit me-2"></i>Update Profile</a></li>
+    </ul>
+    <hr>
+    <div class="d-grid">
+        <a href="{% url 'authentication:logout' %}" class="btn btn-outline-danger btn-sm rounded-pill">
+            <i class="fas fa-sign-out-alt me-2"></i>Logout
+        </a>
+    </div>
+</div>

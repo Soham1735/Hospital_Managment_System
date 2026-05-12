@@ -1,0 +1,48 @@
+/* Custom Styles for HMS Project */
+
+:root {
+    --primary-blue: #0d6efd;
+    --secondary-teal: #20c997;
+    --light-gray: #f8f9fa;
+}
+
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075) !important;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--primary-blue);
+    font-weight: 500;
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.btn-primary {
+    padding: 0.5rem 1.5rem;
+}
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer h5 {
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.alert {
+    border-radius: 0.75rem;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}

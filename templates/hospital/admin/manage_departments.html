@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Departments{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold mb-0">Manage Departments</h2>
+                        <a href="/admin/hospital/department/add/" class="btn btn-info text-white rounded-pill px-4">Add Department</a>
+                    </div>
+                    <div class="row g-3">
+                        {% for dept in departments %}
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm rounded-4">
+                                <div class="card-body">
+                                    <h5 class="fw-bold">{{ dept.name }}</h5>
+                                    <p class="text-muted small mb-3">{{ dept.description|truncatechars:100 }}</p>
+                                    <a href="/admin/hospital/department/{{ dept.id }}/change/" class="btn btn-outline-info btn-sm rounded-pill">Edit</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12 text-center py-4">No departments found.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

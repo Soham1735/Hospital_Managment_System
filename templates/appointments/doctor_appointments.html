@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}All Appointments{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold mb-4">Appointments Management</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Patient</th>
+                                    <th>Time</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in appointments %}
+                                <tr>
+                                    <td>{{ appt.date }}</td>
+                                    <td>{{ appt.patient }}</td>
+                                    <td>{{ appt.time }}</td>
+                                    <td>{{ appt.reason|truncatechars:30 }}</td>
+                                    <td>
+                                        {% if appt.status == 'APPROVED' %}
+                                            <span class="badge bg-success rounded-pill">Approved</span>
+                                        {% elif appt.status == 'PENDING' %}
+                                            <span class="badge bg-warning text-dark rounded-pill">Pending</span>
+                                        {% elif appt.status == 'COMPLETED' %}
+                                            <span class="badge bg-info rounded-pill">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-danger rounded-pill">{{ appt.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if appt.status == 'PENDING' %}
+                                            <a href="{% url 'appointments:confirm_appointment' appt.id %}" class="btn btn-outline-success btn-sm rounded-pill px-3">Confirm</a>
+                                        {% elif appt.status == 'APPROVED' %}
+                                            <a href="{% url 'hospital:start_visit' appt.id %}" class="btn btn-primary btn-sm rounded-pill px-3">Start Visit</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">No appointments found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

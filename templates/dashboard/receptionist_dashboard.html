@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Receptionist Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 d-none d-lg-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <h2 class="fw-bold mb-4">Receptionist Desk</h2>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                        <h6 class="fw-bold">Register Patient</h6>
+                        <a href="{% url 'hospital:register_patient' %}" class="btn btn-primary btn-sm rounded-pill px-4 mt-2">Add New</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <i class="fas fa-calendar-plus fa-3x text-success mb-3"></i>
+                        <h6 class="fw-bold">Book Appointment</h6>
+                        <a href="{% url 'appointments:book_appointment_receptionist' %}" class="btn btn-success btn-sm rounded-pill px-4 mt-2">Schedule</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <i class="fas fa-file-invoice fa-3x text-info mb-3"></i>
+                        <h6 class="fw-bold">Manage Billing</h6>
+                        <a href="{% url 'billing:manage_bills' %}" class="btn btn-info btn-sm rounded-pill px-4 mt-2 text-white">View Bills</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                        <h6 class="fw-bold">View Patients</h6>
+                        <a href="{% url 'hospital:admin_patients' %}" class="btn btn-warning btn-sm rounded-pill px-4 mt-2 text-white">All Patients</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Appointments Queue (Today)</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mark Ruffalo</td>
+                                    <td>Dr. Doc1</td>
+                                    <td>09:00 AM</td>
+                                    <td><span class="badge bg-success rounded-pill">Arrived</span></td>
+                                    <td><button class="btn btn-outline-primary btn-sm rounded-pill">Update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Stone</td>
+                                    <td>Dr. Doc2</td>
+                                    <td>10:15 AM</td>
+                                    <td><span class="badge bg-warning text-dark rounded-pill">Awaiting</span></td>
+                                    <td><button class="btn btn-outline-primary btn-sm rounded-pill">Update</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
